@@ -1,33 +1,42 @@
 # ANMA Labs
 
-**AI-Native Modular Architecture** — machine-readable contracts that give AI coding agents your full architecture in ~350 tokens per module.
+**Developer tooling for AI-assisted software engineering.**
 
-ANMA replaces the "read the entire codebase" step with structured contracts. Every interface, dependency, and behavioral invariant is declared in plain YAML — validated by a 24-check linter before implementation starts.
+We build tools that make AI coding agents safe to rely on — and we publish the
+evidence for what they do and don't do.
 
-### Get Started
+---
+
+## ◆ ANMA — boundary enforcement for AI coding agents
+
+Declare each module's interface and dependencies in plain YAML. `anma sync`
+compiles that into the `CLAUDE.md`, hooks, and CI checks that keep an agent
+inside your architecture. Author once, enforce everywhere.
+
+[![PyPI](https://img.shields.io/pypi/v/anma?color=36d399&label=pip%20install%20anma)](https://pypi.org/project/anma/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/anma-labs/anma/blob/main/LICENSE)
+
+In a 20-trial benchmark, a cheaper model (Claude Haiku 4.5) violated a declared
+module boundary in **13 of 19** runs of a plain repo. With ANMA: **0 of 20**
+(Fisher's exact `p < 0.0001`). A frontier model respected the boundary on its
+own — so ANMA is insurance for running cheaper agents, plus a CI/governance
+guarantee. We publish the frontier null result alongside the win.
 
 ```bash
-git clone https://github.com/anma-labs/anma-scaffold my-project
-cd my-project && pip install pyyaml
-claude --permission-mode auto
+pip install anma[tach]
+anma init && anma sync && anma check
 ```
 
-```text
-Read CLAUDE.md and CONVENTIONS.yaml. I want to build [your idea].
-Design the contracts first, then implement from the contracts.
-```
+→ **[Repository](https://github.com/anma-labs/anma)** ·
+**[Benchmark study](https://github.com/anma-labs/anma/blob/main/docs/BENCHMARKS.md)** ·
+**[anmalabs.dev](https://anmalabs.dev)**
 
-### Demos
+---
 
-| Project | Modules | Features |
-|---|---:|---|
-| [E-commerce Backend](https://github.com/anma-labs/anma-demo-ecommerce) | 12 | 3 domains, GATEWAY enforcement, event-driven orders |
-| [Task Manager](https://github.com/anma-labs/anma-demo-task-manager) | 8 | BUS events, role-based permissions, 97 tests |
-| [Finance Tracker](https://github.com/anma-labs/anma-demo-finance-tracker) | 4 | Auto-budget updates, recurring transactions |
+## How we work
 
-### Links
+Verified over claimed. Every performance number we publish is reproducible from
+a committed harness and raw data — including the cases where our tools make no
+difference. If we can't measure it, we don't assert it.
 
-- 📖 [Documentation](https://github.com/anma-labs/anma-scaffold/tree/main/docs)
-- 📊 [Benchmarks](https://github.com/anma-labs/anma-scaffold/blob/main/docs/BENCHMARKS.md)
-- 📝 [Changelog](https://github.com/anma-labs/anma-scaffold/blob/main/CHANGELOG.md)
-- 🪪 Apache 2.0 License
+<sub>© 2026 ANMA Labs LLC · Apache-2.0</sub>
